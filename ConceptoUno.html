@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contenedores + Acordeón</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    padding-top: 90px; /* espacio para header fijo */
+}
+
+/* IMAGEN DE FONDO */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("mdbk.png") center/cover no-repeat;
+    filter: blur(5px);
+    z-index: -1;
+}
+
+/* HEADER */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #4e73df;
+    padding: 15px 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    z-index: 10;
+}
+
+header button {
+    background: white;
+    color: #4e73df;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+header button:hover {
+    transform: scale(1.05);
+}
+
+/* CONTENEDOR GENERAL */
+.main-container {
+    max-width: 900px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 0 20px 40px;
+}
+
+/* TITULO */
+.main-container h1 {
+    text-align: center;
+    margin: 0;
+    color: #333;
+}
+
+/* CONTENEDOR CONCEPTO */
+.container {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ACORDEÓN */
+.accordion-item {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.accordion-header {
+    width: 100%;
+    padding: 15px;
+    background: #4e73df;
+    color: white;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+.accordion-content {
+    height: 0;
+    overflow: hidden;
+    background: #f5f5f5;
+    padding: 0 15px;
+    transition: height 0.3s ease;
+    border-radius: 8px;
+}
+
+.accordion-content-inner {
+    padding: 15px 0;
+}
+
+/* IMAGEN */
+.accordion-content img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* BOTONES */
+.action-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #868686;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.action-button:hover {
+    background: #2e59d9;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .main-container {
+        gap: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <button onclick="window.location.href='index.html'">Inicio</button>
+</header>
+
+<div class="main-container">
+
+    <h1>📖 CONCEPTO</h1>
+
+    <div class="container">
+        <h2 style="text-align:justify; margin-top:0;">La hipertensión (o presión arterial alta) es cuando la sangre empuja con demasiada fuerza las paredes de tus arterias mientras circula por tu cuerpo.</h2>
+    </div>
+
+    <div class="accordion-item">
+        <button class="accordion-header">💊 IECA (Inhibidores de la Enzima Convertidora de Angiotensina)</button>
+        <div class="accordion-content">
+            <div class="accordion-content-inner">
+                <img src="Enalapril.png" alt="Enalapril">
+                <a href="Enapril.html">
+                    <button class="action-button">AGENDAR</button>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <button class="accordion-header">🩸 ARAII</button>
+        <div class="accordion-content">
+            <div class="accordion-content-inner">
+                <img src="arados.png" alt="Arados">
+                <a href="AradosAgendar.html">
+                    <button class="action-button">AGENDAR</button>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <button class="accordion-header">💧 DIURÉTICOS</button>
+        <div class="accordion-content">
+            <div class="accordion-content-inner">
+                <img src="Furosemida.png" alt="Enalapril">
+                <a href="Enapril.html">
+                    <button class="action-button">AGENDAR</button>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const accordions = document.querySelectorAll(".accordion-item");
+
+accordions.forEach(item => {
+    const header = item.querySelector(".accordion-header");
+    const content = item.querySelector(".accordion-content");
+
+    header.addEventListener("click", () => {
+
+        if (content.style.height) {
+            content.style.height = null;
+        } else {
+            content.style.height = content.scrollHeight + "px";
+        }
+    });
+});
+</script>
+
+</body>
+</html>

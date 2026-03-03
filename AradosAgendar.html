@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recordatorio Diario</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding-top: 80px; /* espacio para el header */
+}
+
+/* HEADER */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #4e73df;
+    padding: 15px 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+}
+
+header button {
+    background: white;
+    color: #4e73df;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+header button:hover {
+    transform: scale(1.05);
+}
+
+/* IMAGEN DE FONDO DESENFOCADA */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("mdbk.png") center/cover no-repeat;
+    filter: blur(5px);
+    z-index: -1;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+label {
+    font-weight: bold;
+}
+
+select, input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.container button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #4e73df;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.container button:hover {
+    background: #2e59d9;
+    transform: scale(1.03);
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <button onclick="window.location.href='index.html'">Inicio</button>
+</header>
+
+<div class="container">
+    <h2>📅 Crear Recordatorio</h2>
+
+    <label>Hora</label>
+    <select id="hora">
+        <option value="8">8:00 AM</option>
+        <option value="9">9:00 AM</option>
+        <option value="19">07:00 AM</option>
+        <option value="20">08:00 PM</option>
+    </select>
+
+    <label>Número de días</label>
+    <input type="number" id="dias" min="1" value="5">
+
+    <label>Concentración</label>
+    <input type="text" id="concentracion" placeholder="Ej: 5mg">
+
+    <button onclick="crearEvento()">Agregar a Google Calendar</button>
+</div>
+
+<script>
+function crearEvento() {
+
+    let horaSeleccionada = parseInt(document.getElementById("hora").value);
+    let nDias = parseInt(document.getElementById("dias").value);
+    let concentracion = document.getElementById("concentracion").value;
+
+    let now = new Date();
+    let startDate = new Date();
+
+    startDate.setHours(horaSeleccionada, 0, 0, 0);
+
+    if (now > startDate) {
+        startDate.setDate(startDate.getDate() + 1);
+    }
+
+    let untilDate = new Date(startDate);
+    untilDate.setDate(startDate.getDate() + nDias - 1);
+
+    function formatDate(date) {
+        return date.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    }
+
+    let start = formatDate(startDate);
+
+    let endDate = new Date(startDate);
+    endDate.setMinutes(endDate.getMinutes() + 30);
+    let end = formatDate(endDate);
+
+    let until = formatDate(untilDate);
+
+    let detalles = `Hora de tu pastilla.\nConcentración: ${concentracion}`;
+
+    let url = `https://calendar.google.com/calendar/render?action=TEMPLATE
+    &text=${encodeURIComponent("Recordatorio Diario")}
+    &dates=${start}/${end}
+    &recur=RRULE:FREQ=DAILY;UNTIL=${until}
+    &details=${encodeURIComponent(detalles)}
+    &location=${encodeURIComponent("Casa")}`;
+
+    window.open(url.replace(/\s/g, ""), "_blank");
+}
+</script>
+</body>
+</html>

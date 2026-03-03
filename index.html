@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recordatorio Diario</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+        
+}
+/* IMAGEN DE FONDO DESENFOCADA */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("mdbk.png") center/cover no-repeat;
+  filter: blur(5px); /* NIVEL DE DESENFOQUE */
+  z-index: -1;
+}
+
+/* SECCIÓN DEL TÍTULO */
+.header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: black;
+}
+
+.header p {
+    font-size: 16px;
+    color: black;
+}
+
+/* CONTENEDOR GENERAL */
+.wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* TARJETAS */
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 350px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #4e73df;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #2e59d9;
+    transform: scale(1.03);
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SECCIÓN TÍTULO -->
+<div class="header">
+    <h1>👤 Identificación del paciente.</h1>
+    <p>Selecciona la condición para gestionar tus recordatorios</p>
+</div>
+
+<!-- TARJETAS -->
+<div class="wrapper">
+
+    <div class="container">
+        <h2>🫀 HIPERTENSIÓN</h2>
+        <a href="ConceptoUno.html">
+            <button>Gestionar</button>
+        </a>
+    </div>
+
+    <div class="container">
+        <h2>🩸 DIABETES</h2>
+        <a href="Enapril.html">
+            <button>Gestionar</button>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
